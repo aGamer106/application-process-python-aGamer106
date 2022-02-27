@@ -5,12 +5,34 @@
         <h3>Choose a list</h3>
         <ul>
             <li><a href="{{ url_for('mentors_list') }}">Mentors</a></li>
-{#            <li><a href="{{ url_for('applicants_list') }}">Applicants</a></li>#}
+            <li><a href="{{ url_for('list_all_applicants') }}">Applicants</a></li>
         </ul>
     </nav>
 
     <section class="search">
-{#        <h3>Search for applicants</h3>#}
+        <h3>Search for applicants</h3>
+            <div>
+                <form action="/applicant-phone">
+                    <label for="applicant-name">Applicant Name:</label>
+                    <input id="applicant-name" type="text" placeholder="Name" name="applicant_name">
+                    <button type="submit">Search Applicant</button>
+                    </form>
+        </div>
 
+    <div>
+            <form action="/applicants-phone">
+                <label for="e-mail_ending">Search by e-mail ending:</label>
+                <input id="e-mail_ending" type="text" name="e-mail_ending" placeholder="Email ending">
+                <button type="submit">Search Applicant</button>
+            </form>
+        </div>
+        <a href="{{ url_for('add_applicants') }}">Add new applicant</a>
     </section>
+
+    <div id="applicants">
+        {% for applicant in applicants %}
+            {{ applicant.first_name + " " + applicant.last_name }} - {{ applicant.phone_number }}<br>
+        {% endfor %}
+    </div>
+
 {% endblock %}

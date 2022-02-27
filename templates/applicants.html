@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+
+{% block page_title %}
+    Applicants list
+{% endblock %}
+
+{% block content %}
+
+    <div id="applicant">
+        <table>
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Phone Number</th>
+                <th>Application Code</th>
+            </tr>
+            {% for applicant in applicants %}
+            <tr>
+                <td>{{ applicant['first_name'] }}</td>
+                <td>{{ applicant['last_name'] }}</td>
+                <td>{{ applicant['email'] }}</td>
+                <td>{{ applicant['phone_number'] }}</td>
+                <td><a href=/application/{{ applicant['application_code'] }}>{{ applicant['application_code'] }}</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    {% include 'footer.html' %}
+{% endblock %}
