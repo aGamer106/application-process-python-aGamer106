@@ -87,7 +87,11 @@ def update_phone_number(cursor: RealDictCursor, phone_number: str, application_c
 def adding_new_applicant(cursor, first_name, last_name, phone_number, email, application_code) -> list:
     query = f"""
             INSERT INTO applicant (first_name, last_name, phone_number, email, application_code)
-            VALUES('{first_name}', '{last_name}', '{phone_number}', '{email}', '{application_code}');
+            VALUES('{first_name}', 
+                '{last_name}', 
+                '{phone_number}', 
+                '{email}', 
+                '{application_code}');
             """
     cursor.execute(query)
-
+    return cursor.fetchall()
